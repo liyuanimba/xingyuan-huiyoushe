@@ -7247,13 +7247,14 @@
       
       const currentUser = getCurrentUser();
       const initialHash = window.location.hash || '';
-      
+
       if (!currentUser) {
         window.location.hash = '#/login';
+        renderLoginPage();
       } else if (!initialHash || !matchRoute(initialHash)) {
         window.location.hash = '#/home';
       }
-      
+
       handleHashChange();
       
       window.addEventListener('hashchange', handleHashChange);
